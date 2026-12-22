@@ -1,5 +1,5 @@
 # Push a branch called release-files holding FocusTrack-Setup.exe,
-# FocusTrack.apk, notes.md and version.txt (such as 2.0.0), and this turns it
+# FocusTrack.apk (and other FocusTrack-*.apk), SHA256SUMS.txt, notes.md and version.txt (such as 2.0.0), and this turns it
 # into a release. The branch is then deleted, so the files don't pile up here.
 name: Release
 on:
@@ -19,6 +19,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="v$(tr -d '[:space:]' < version.txt)"
-          gh release create "$version" FocusTrack-Setup.exe FocusTrack.apk SHA256SUMS.txt \
+          gh release create "$version" FocusTrack-Setup.exe FocusTrack*.apk SHA256SUMS.txt \
             --target main --title "FocusTrack ${version#v}" --notes-file notes.md --latest
           git push origin --delete release-files
